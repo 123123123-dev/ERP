@@ -1,0 +1,330 @@
+{
+  "entities": {
+    "WorkspaceSettings": {
+      "title": "WorkspaceSettings",
+      "description": "Tenant ERP configuration and active workspace state. Clients must supply FieldValue.serverTimestamp() for createdAt and updatedAt.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "currency": { "type": "string", "enum": ["PKR", "USD", "AED", "GBP", "EUR"] },
+        "defaultTaxRate": { "type": "number" },
+        "activeBranchId": { "type": "string" },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "companyName", "tagline", "currency", "defaultTaxRate", "activeBranchId", "seeded", "createdAt", "updatedAt"]
+    },
+    "Branch": {
+      "title": "Branch",
+      "description": "Physical store, warehouse, or regional office branch.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "city": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "code", "city", "address", "phone", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Branch-scoped SKU with batch, expiry, WAC cost, and inventory science parameters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "branchId": { "type": "string" },
+        "batchNumber": { "type": "string" },
+        "expiryEpochMs": { "type": "integer" },
+        "quantityOnHand": { "type": "integer" },
+        "costPrice": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "avgDailySales": { "type": "number" },
+        "leadTimeDays": { "type": "integer" },
+        "safetyStock": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sku", "barcode", "name", "category", "branchId", "batchNumber", "expiryEpochMs", "quantityOnHand", "costPrice", "unitPrice", "avgDailySales", "leadTimeDays", "safetyStock", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "CRM customer account with credit limit, balance, and loyalty points.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "segment": { "type": "string", "enum": ["RETAIL", "WHOLESALE", "VIP", "CORPORATE"] },
+        "branchId": { "type": "string" },
+        "creditLimit": { "type": "number" },
+        "outstandingBalance": { "type": "number" },
+        "loyaltyPoints": { "type": "integer" },
+        "totalSpent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "email", "segment", "branchId", "creditLimit", "outstandingBalance", "loyaltyPoints", "totalSpent", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Vendor directory record with lead times and payable balance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "contactPerson": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "category": { "type": "string" },
+        "leadTimeDays": { "type": "integer" },
+        "balancePayable": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "contactPerson", "phone", "email", "category", "leadTimeDays", "balancePayable", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "POS or B2B/B2C tax invoice with split payments and bounded line items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "branchId": { "type": "string" },
+        "invoiceType": { "type": "string", "enum": ["POS", "B2B", "B2C"] },
+        "status": { "type": "string", "enum": ["PAID", "PARTIAL", "UNPAID", "OVERDUE"] },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CARD", "BANK_TRANSFER", "SPLIT", "CREDIT"] },
+        "cashAmount": { "type": "number" },
+        "cardAmount": { "type": "number" },
+        "bankAmount": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "taxRate": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "staffId": { "type": "string" },
+        "notes": { "type": "string" },
+        "items": { "type": "array" },
+        "dueEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "invoiceNumber", "customerId", "customerName", "customerPhone", "branchId", "invoiceType", "status", "paymentMethod", "cashAmount", "cardAmount", "bankAmount", "subtotal", "discountAmount", "taxRate", "taxAmount", "totalAmount", "paidAmount", "staffId", "notes", "items", "dueEpochMs", "createdAt", "updatedAt"]
+    },
+    "PurchaseOrder": {
+      "title": "PurchaseOrder",
+      "description": "Procurement purchase order and GRN receiving state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "poNumber": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "branchId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ORDERED", "RECEIVED", "CANCELLED"] },
+        "totalCost": { "type": "number" },
+        "items": { "type": "array" },
+        "grnNumber": { "type": "string" },
+        "receivedEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "poNumber", "supplierId", "supplierName", "branchId", "status", "totalCost", "items", "grnNumber", "receivedEpochMs", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Client appointment and resource booking with staff and conflict detection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "resourceName": { "type": "string" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "branchId": { "type": "string" },
+        "startEpochMs": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "fee": { "type": "number" },
+        "status": { "type": "string", "enum": ["SCHEDULED", "CONFIRMED", "COMPLETED", "CANCELLED"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerId", "customerName", "serviceName", "resourceName", "staffId", "staffName", "branchId", "startEpochMs", "durationMinutes", "fee", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Immutable double-entry general ledger journal line (Debit or Credit).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "entryNumber": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "referenceType": { "type": "string", "enum": ["POS_SALE", "INVOICE", "PAYMENT", "EXPENSE", "GRN", "PAYROLL", "ADJUSTMENT"] },
+        "branchId": { "type": "string" },
+        "accountCode": { "type": "string" },
+        "accountName": { "type": "string" },
+        "accountType": { "type": "string", "enum": ["ASSET", "LIABILITY", "EQUITY", "REVENUE", "EXPENSE"] },
+        "debit": { "type": "number" },
+        "credit": { "type": "number" },
+        "memo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "entryNumber", "referenceId", "referenceType", "branchId", "accountCode", "accountName", "accountType", "debit", "credit", "memo", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operating expense voucher posted to the general ledger.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "voucherNumber": { "type": "string" },
+        "category": { "type": "string", "enum": ["RENT", "UTILITIES", "SALARIES", "MARKETING", "SUPPLIES", "LOGISTICS"] },
+        "branchId": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentAccount": { "type": "string", "enum": ["CASH", "BANK"] },
+        "recordedByRole": { "type": "string", "enum": ["OWNER", "BRANCH_MANAGER", "ACCOUNTANT", "CASHIER"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "voucherNumber", "category", "branchId", "description", "amount", "paymentAccount", "recordedByRole", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Employee record with RBAC role, base salary, and sales commission rate.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "BRANCH_MANAGER", "ACCOUNTANT", "CASHIER"] },
+        "branchId": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "baseSalary": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "totalSalesGenerated": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "role", "branchId", "phone", "email", "baseSalary", "commissionRate", "totalSalesGenerated", "active", "createdAt", "updatedAt"]
+    },
+    "PayrollSlip": {
+      "title": "PayrollSlip",
+      "description": "Monthly payroll slip including base salary, commissions, and net pay.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "slipNumber": { "type": "string" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "staffRole": { "type": "string", "enum": ["OWNER", "BRANCH_MANAGER", "ACCOUNTANT", "CASHIER"] },
+        "branchId": { "type": "string" },
+        "periodLabel": { "type": "string" },
+        "baseSalary": { "type": "number" },
+        "salesVolume": { "type": "number" },
+        "commissionAmount": { "type": "number" },
+        "deductions": { "type": "number" },
+        "netPay": { "type": "number" },
+        "status": { "type": "string", "enum": ["GENERATED", "PAID"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "slipNumber", "staffId", "staffName", "staffRole", "branchId", "periodLabel", "baseSalary", "salesVolume", "commissionAmount", "deductions", "netPay", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Tamper-proof append-only audit trail entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["OWNER", "BRANCH_MANAGER", "ACCOUNTANT", "CASHIER"] },
+        "actorEmail": { "type": "string" },
+        "branchId": { "type": "string" },
+        "summary": { "type": "string" },
+        "deltaAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "action", "entityType", "entityId", "actorRole", "actorEmail", "branchId", "summary", "deltaAmount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSettings" },
+      "description": "Root workspace settings document owned by the authenticated user."
+    },
+    "/users/{userId}/branches/{branchId}": {
+      "schema": { "$ref": "#/entities/Branch" },
+      "description": "Branch locations owned by the workspace."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Inventory SKUs scoped to branches."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "CRM customer records."
+    },
+    "/users/{userId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Vendor directory records."
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "POS receipts and B2B/B2C tax invoices."
+    },
+    "/users/{userId}/purchaseOrders/{poId}": {
+      "schema": { "$ref": "#/entities/PurchaseOrder" },
+      "description": "Purchase orders and goods received notes."
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Client appointments and resource bookings."
+    },
+    "/users/{userId}/ledgerEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/LedgerEntry" },
+      "description": "Immutable double-entry general ledger lines."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Operating expense vouchers."
+    },
+    "/users/{userId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Staff roster and commission rates."
+    },
+    "/users/{userId}/payrollSlips/{slipId}": {
+      "schema": { "$ref": "#/entities/PayrollSlip" },
+      "description": "Generated and paid employee payroll slips."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only security audit log."
+    }
+  }
+}

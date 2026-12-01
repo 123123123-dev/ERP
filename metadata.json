@@ -1,0 +1,6 @@
+{
+  "name": "NexusCore",
+  "description": "Multi-branch Enterprise Resource Planning (ERP), POS terminal, predictive inventory, double-entry accounting, CRM, suppliers, HR payroll, and booking operations app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

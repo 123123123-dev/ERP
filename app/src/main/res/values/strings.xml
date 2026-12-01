@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">NexusCore</string>
+    <string name="brand_subtitle">Enterprise ERP &amp; Operations</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_in_title">NexusCore Enterprise ERP</string>
+    <string name="sign_in_subtitle">Multi-branch POS, predictive inventory, double-entry accounting, CRM, procurement, and payroll synced to your cloud workspace.</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="all_branches">All Branches (Consolidated)</string>
+    <string name="search_placeholder">Search SKUs, invoices, customers, ledger…</string>
+    <string name="error_generic">Operation failed. Please check your connection and try again.</string>
+</resources>
